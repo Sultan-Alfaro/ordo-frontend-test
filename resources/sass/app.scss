@@ -1,0 +1,798 @@
+// 1. Panggil file variabel
+@use 'variables' as *;
+
+// 2. Reset CSS Basic
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: $font-family-base;
+}
+
+body {
+    background-color: $bg-light;
+    color: $text-dark;
+}
+
+// 3. Container Utama
+.container {
+    max-width: $max-width-mac;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+// 4. Styling Navbar
+.navbar {
+    background-color: $white;
+    padding: 20px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+
+    .navbar-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 40px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+
+        a {
+            text-decoration: none;
+            color: $text-dark;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: $primary-green;
+            }
+        }
+    }
+}
+
+// 5. Styling Tombol
+.btn-primary-outline {
+    border: 2px solid $primary-green;
+    background-color: transparent;
+    color: $primary-green;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: $primary-green;
+        color: $white;
+    }
+}
+
+// 6. HERO SECTION
+.hero {
+    display: flex; 
+    justify-content: space-between;
+    gap: 60px;
+    padding: 60px 0;
+    align-items: center;
+
+    // BAGIAN KIRI
+    .hero-text {
+        flex: 1; 
+
+        .badge {
+            display: inline-block;
+            background-color: #e5e7eb;
+            color: $text-gray;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            
+        }
+        .hero-image-bottom {
+            margin-top: 30px; 
+            width: 100%;
+            
+            img {
+                width: 100%;
+                height: 200px; 
+                object-fit: cover; 
+                border-radius: 16px; 
+            }
+        }
+
+        
+        // Kotak Donasi
+        .donation-progress {
+            background-color: $white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+
+            .progress-info {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                img {
+                    width: 40px;
+                }
+
+                h2 {
+                    font-size: 24px;
+                    font-weight: 700;
+                    
+                    span {
+                        font-size: 14px;
+                        color: $text-gray;
+                        font-weight: 400;
+                    }
+                }
+            }
+
+            .btn-primary {
+                background-color: $primary-green;
+                color: $white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.3s;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+            }
+
+            // Progress Bar (Garis Hijau)
+            .progress-bar-bg {
+                width: 100%;
+                height: 8px;
+                background-color: #e5e7eb;
+                border-radius: 4px;
+                margin-top: 24px;
+                overflow: hidden;
+
+                .progress-bar-fill {
+                    width: 56.9%;
+                    height: 100%;
+                    background-color: $primary-green;
+                    border-radius: 4px;
+                }
+            }
+        }
+    }
+
+    // BAGIAN KANAN
+    .hero-leaderboard {
+        flex: 1; // Memakan ruang sebelah kanan
+        background-color: $white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+
+            .tab {
+                padding: 8px 20px;
+                border-radius: 20px;
+                border: 1px solid #e5e7eb;
+                background: transparent;
+                color: $text-gray;
+                font-weight: 600;
+                cursor: pointer;
+
+                &.active {
+                    background-color: rgba(26, 81, 46, 0.1);
+                    color: $primary-green;
+                    border-color: $primary-green;
+                }
+            }
+        }
+
+        .leaderboard-list {
+            list-style: none;
+
+            .leaderboard-item {
+                display: flex;
+                align-items: center;
+                padding: 16px 0;
+                border-bottom: 1px solid #f3f4f6;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                .rank {
+                    width: 36px;
+                    height: 36px;
+                    background-color: $primary-green;
+                    color: $white;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    margin-right: 16px;
+                }
+
+                .user-info {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    flex: 1;
+
+                    .avatar {
+                        width: 48px;
+                        height: 48px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        background-color: #eee;
+                    }
+
+                    .details {
+                        .role {
+                            font-size: 12px;
+                            color: $text-gray;
+                            margin-bottom: 4px;
+                        }
+                        .name {
+                            font-size: 16px;
+                            font-weight: 600;
+                        }
+                    }
+                }
+
+                .tree-count {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-weight: 700;
+                    color: $primary-green;
+
+                    img {
+                        width: 20px;
+                    }
+
+                    span span {
+                        font-size: 12px;
+                        font-weight: 400;
+                        color: $text-gray;
+                    }
+                
+                }
+                   
+                &:nth-child(4) .rank {
+                    background-color: #85BB50; 
+                    color: $primary-green; 
+                }
+                
+                &:nth-child(n+5) .rank {
+                    background-color: #A7CC05;
+                    color: $primary-green; 
+                }
+                
+            }
+        }
+    }
+}
+
+// 7. SPONSOR LOGOS
+.sponsors {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; 
+    padding: 40px 0;
+    border-top: 1px solid #e5e7eb; 
+    border-bottom: 1px solid #e5e7eb; 
+    margin-top: 20px;
+    
+    img {
+        height: 30px; 
+        object-fit: contain;
+    }
+}
+
+// 8. ABOUT SECTION
+.about {
+    padding: 80px 0;
+    text-align: center; 
+
+    .about-header {
+        max-width: 800px;
+        margin: 0 auto 60px; 
+
+        .about-logos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 24px;
+
+            img {
+                height: 50px;
+            }
+        }
+
+        h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: $text-gray;
+            line-height: 1.6;
+        }
+    }
+
+    .about-images {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative; 
+        gap: 40px;
+
+        .image-box {
+            flex: 1;
+            
+            img {
+                width: 100%;
+                height: 300px; 
+                border-radius: 16px;
+                object-fit: cover;
+                margin-bottom: 16px;
+            }
+
+            p {
+                font-weight: 600;
+                color: $text-gray;
+                font-size: 18px;
+            }
+        }
+
+        .transformation-badge {
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            transform: translate(-50%, -50%);
+            background: $white;
+            padding: 16px 24px;
+            border-radius: 20px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            gap: 8px; 
+            
+            font-weight: 700;
+            color: $primary-green;
+            font-size: 14px; 
+
+            img {
+                height: 50px; 
+            }
+        }
+    }
+}
+
+// 9. EVENT SUMMARY
+.event-summary {
+    padding: 80px 0;
+    
+    
+    background-color: #f4f6f5; 
+    margin: 0 -40px; 
+    padding: 80px 40px;
+
+    .summary-header {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 50px;
+
+        h2 {
+            font-size: 36px;
+            color: $primary-green;
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: $text-gray;
+            line-height: 1.6;
+        }
+    }
+
+    .event-card {
+        display: flex;
+        background: $white;
+        border-radius: 24px;
+        overflow: hidden; 
+        box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+        margin-bottom: 60px;
+
+        align-items: center;
+
+        .event-info {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+
+            .event-date {
+                font-size: 28px;
+                color: $primary-green;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .event-time {
+                font-size: 24px;
+                font-weight: 700;
+                margin-bottom: 24px;
+            }
+
+            p {
+                color: $text-gray;
+                line-height: 1.6;
+                margin-bottom: 32px;
+            }
+
+            
+            .btn-primary {
+                background-color: $primary-green;
+                color: $white;
+                border: none;
+                padding: 12px 24px;
+                border-radius: 50px; 
+                font-weight: 600;
+                cursor: pointer;
+            }
+        }
+
+        .event-slider {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+
+            padding: 40px 40px 40px 0;
+
+            .swiper {
+                width: 100%;
+                height: 100%;
+            }
+
+            .swiper-slide {
+                border-radius: 0 24px 24px 0;
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 24px;
+                }
+            }
+
+            
+            .swiper-button-next, .swiper-button-prev {
+                background-color: $primary-green;
+                color: $white;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                opacity: 0.8;
+                transition: 0.3s;
+
+                &:hover {
+                    opacity: 1;
+                }
+
+            
+                &::after {
+                    font-size: 16px;
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+
+    .event-steps {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        border-top: 2px solid #e5e7eb;
+        padding-top: 30px;
+
+        .step {
+            flex: 1;
+            position: relative;
+
+            
+            &::before {
+                content: '';
+                position: absolute;
+                top: -32px; 
+                left: 0;
+                width: 40px;
+                height: 4px;
+                background-color: $primary-green;
+                border-radius: 2px;
+            }
+
+            h3 {
+                font-size: 20px;
+                margin-bottom: 12px;
+                color: $text-dark;
+            }
+
+            p {
+                font-size: 14px;
+                color: $text-gray;
+                line-height: 1.6;
+            }
+        }
+    }
+}
+
+// 10. SPONSORSHIP PACKAGES
+.sponsorship-packages {
+    padding: 80px 0;
+    text-align: center;
+
+    .section-header {
+        max-width: 600px;
+        margin: 0 auto 60px;
+
+        h2 {
+            font-size: 32px;
+            color: #1A365D; 
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: $text-gray;
+            line-height: 1.6;
+        }
+    }
+
+    .package-wrapper {
+        margin-bottom: 60px;
+
+        h3 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: $text-dark;
+        }
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto; 
+    }
+
+    .sponsor-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0; 
+        margin: 0 auto;
+
+        th, td {
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: middle;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+        
+        .font-bold {
+            font-weight: 600;
+            color: $text-dark;
+        }
+
+        th {
+            background-color: #E8F4FC; 
+            color: $text-dark;
+            font-weight: 600;
+            
+            
+            &:first-child {
+                border-top-left-radius: 12px;
+                border-bottom-left-radius: 12px;
+            }
+            &:last-child {
+                border-top-right-radius: 12px;
+                border-bottom-right-radius: 12px;
+            }
+        }
+
+        td {
+            color: $text-gray;
+            font-size: 14px;
+        }
+
+        .tier-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: $text-dark;
+
+            img {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        // Tombol Biru Solid
+        .btn-action {
+            background-color: #4A90E2; 
+            color: $white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+
+            &:hover { background-color: #357ABD; }
+        }
+
+        // Tombol Biru Outline 
+        .btn-action-outline {
+            background-color: $white;
+            color: #4A90E2;
+            border: 1px solid #4A90E2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+
+            &:hover { background-color: #F0F7FF; }
+        }
+
+        // Styling khusus baris paling bawah Corporate
+        .action-row td {
+            background-color: #62A4DF; 
+            border-bottom: none;
+            padding: 24px 20px;
+            
+            &.text-white {
+                color: $white;
+                font-weight: 600;
+            }
+
+            &:first-child { border-bottom-left-radius: 12px; border-top-left-radius: 12px; }
+            &:last-child { border-bottom-right-radius: 12px; border-top-right-radius: 12px;}
+        }
+    }
+}
+
+// 11. CTA & GALLERY SECTION
+.cta-gallery-section {
+    padding: 80px 0 0; 
+    text-align: center;
+
+    .cta-content {
+        max-width: 600px;
+        margin: 0 auto 50px;
+
+        h2 {
+            font-size: 36px;
+            color: $primary-green;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        p {
+            color: $text-gray;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background-color: $primary-green;
+            color: $white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+
+            &:hover { opacity: 0.9; }
+        }
+    }
+
+    .gallery-images {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end; 
+        gap: 20px;
+        margin-top: 40px;
+
+        img {
+            object-fit: cover;
+            border-radius: 16px 16px 0 0; 
+        }
+
+        .img-tall {
+            width: 25%; 
+            height: 350px;
+        }
+
+        .img-tengah {
+            width: 25%;
+            height: 250px;
+        }
+
+        .img-short {
+            width: 25%;
+            height: 200px;
+        }
+    }
+}
+
+// 12. FOOTER BAWAH
+.main-footer {
+    background-color: $primary-green;
+    padding: 20px 0;
+    color: $white;
+
+    .footer-container {
+        max-width: $max-width-mac;
+        margin: 0 auto;
+        padding: 0 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px; 
+
+        span {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .footer-line {
+            height: 2px;
+            background-color: $white;
+            flex-grow: 1; 
+            max-width: 400px; 
+        }
+    }
+}
